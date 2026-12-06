@@ -12,10 +12,12 @@ version: 2
 # Every update type, majors included, rides in that pull request: a group in a
 # multi-ecosystem job opens no separate pull requests for what it leaves out,
 # so excluding majors would drop them. The cooldown waits a week before
-# proposing a new release (a month for majors; Cargo counts 0.x bumps such as
-# 0.22 -> 0.23 as minor). If one update breaks CI and holds the rest back, push
-# the fix to the Dependabot branch, or skip it with an `ignore` rule here
-# (merging this file starts a new run) or a `@dependabot ignore ...` comment.
+# proposing a new release, and a month for Cargo majors (the cooldown treats
+# 0.x bumps such as 0.22 -> 0.23 as minor, though ignore rules count them as
+# major). If one update breaks CI and holds the rest back, push the fix to the
+# Dependabot branch, or skip that update with an `ignore` rule here: merging
+# this file starts a new run right away. A `@dependabot ignore ...` comment
+# would close the pull request until the next monthly run.
 #
 # Security updates do not wait for this schedule: Dependabot opens them as soon
 # as an advisory is published. The assignee is set on each entry so security
@@ -43,8 +45,8 @@ updates:
     directory: /
     patterns: ["*"]
     multi-ecosystem-group: monthly
+    # semver-major-days is not supported for github-actions.
     cooldown:
       default-days: 7
-      semver-major-days: 30
     assignees:
       - zoeyrose
