@@ -4,15 +4,22 @@ version: 2
 #
 # The multi-ecosystem group puts the Cargo and GitHub Actions updates in a
 # single pull request on the 1st of each month at 06:00 America/Chicago, the
-# same time as the other atrinik and seraphinastudios repositories, so they can
-# be reviewed and merged as one batch. Separate pull requests per ecosystem had
-# to be updated and re-tested one after another, because main requires an
+# time chosen for every atrinik and seraphinastudios repository, so they can be
+# reviewed and merged as one batch. Separate pull requests per ecosystem had to
+# be updated and re-tested one after another, because main requires an
 # up-to-date branch.
 #
-# Every update type, majors included, rides in that pull request. The cooldown
-# waits a week before proposing a new release (a month for majors). Security
-# updates do not wait for this schedule: Dependabot opens them as soon as an
-# advisory is published.
+# Every update type, majors included, rides in that pull request: a group in a
+# multi-ecosystem job opens no separate pull requests for what it leaves out,
+# so excluding majors would drop them. The cooldown waits a week before
+# proposing a new release (a month for majors; Cargo counts 0.x bumps such as
+# 0.22 -> 0.23 as minor). If one update breaks CI and holds the rest back, push
+# the fix to the Dependabot branch, or skip it with an `ignore` rule here
+# (merging this file starts a new run) or a `@dependabot ignore ...` comment.
+#
+# Security updates do not wait for this schedule: Dependabot opens them as soon
+# as an advisory is published. The assignee is set on each entry so security
+# pull requests get it too.
 multi-ecosystem-groups:
   monthly:
     schedule:
@@ -21,8 +28,6 @@ multi-ecosystem-groups:
       timezone: America/Chicago
     commit-message:
       prefix: chore(deps)
-    assignees:
-      - zoeyrose
 
 updates:
   - package-ecosystem: cargo
@@ -32,6 +37,8 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 30
+    assignees:
+      - zoeyrose
   - package-ecosystem: github-actions
     directory: /
     patterns: ["*"]
@@ -39,3 +46,5 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 30
+    assignees:
+      - zoeyrose
