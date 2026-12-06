@@ -1,20 +1,41 @@
 version: 2
+
+# One Dependabot pull request per month for the whole repository.
+#
+# The multi-ecosystem group puts the Cargo and GitHub Actions updates in a
+# single pull request on the 1st of each month at 06:00 America/Chicago, the
+# same time as the other atrinik and seraphinastudios repositories, so they can
+# be reviewed and merged as one batch. Separate pull requests per ecosystem had
+# to be updated and re-tested one after another, because main requires an
+# up-to-date branch.
+#
+# Every update type, majors included, rides in that pull request. The cooldown
+# waits a week before proposing a new release (a month for majors). Security
+# updates do not wait for this schedule: Dependabot opens them as soon as an
+# advisory is published.
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: America/Chicago
+    commit-message:
+      prefix: chore(deps)
+    assignees:
+      - zoeyrose
+
 updates:
   - package-ecosystem: cargo
     directory: /
-    schedule:
-      interval: weekly
-    groups:
-      rust:
-        patterns: ["*"]
-    assignees:
-      - zoeyrose
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
-    groups:
-      github-actions:
-        patterns: ["*"]
-    assignees:
-      - zoeyrose
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
