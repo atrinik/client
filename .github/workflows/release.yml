@@ -23,7 +23,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24.18.1
+          node-version: 26.15.0
       - name: Verify release branch policy
         run: node scripts/release/test-release-policy.cjs
       - env:
