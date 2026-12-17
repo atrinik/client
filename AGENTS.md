@@ -72,8 +72,8 @@
 ## Quality and validation
 
 - Pin stable Rust, edition, MSRV, native acquisition, and `Cargo.lock`. Keep
-  dependencies minimal, audited, license-compatible, and recorded in the
-  wrapper supply-chain inventory.
+  dependencies minimal, audited, license-compatible, and recorded in
+  `Cargo.lock` and this repository's dependency review.
 - Prefer deterministic reducer/model tests, shared protocol fixtures, fake
   resources/time/audio, semantic render masks, and bounded failure cases. Keep
   tests network-free and independent of ambient user state or sibling source.
@@ -89,9 +89,10 @@
   `Client validation` covers formatting, strict Clippy, workspace tests/docs,
   architecture/generated-contract drift, dependency/license/security gates,
   and supported platform proofs.
-- For coordinated work, use an `atrinik/atrinik` profile for released-package
-  overrides. Wrapper build/runtime adapters are not available yet; do not route
-  this replacement client through classic code or claim wrapper topology proof.
+- Build and test this repository directly with Cargo and `tools/validate.sh`;
+  the `atrinik/atrinik` workspace wrapper is retired. For coordinated work, use
+  an ordinary `git worktree` and pin released sibling packages explicitly. Do
+  not route this replacement client through classic code.
 - Dependency review is advisory, including operational errors. Before merge, the
   implementing Codex must inspect the latest run for the current PR head and
   read its job summary even when a bot comment exists, fix actionable introduced
