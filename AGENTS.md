@@ -72,8 +72,8 @@
 ## Quality and validation
 
 - Pin stable Rust, edition, MSRV, native acquisition, and `Cargo.lock`. Keep
-  dependencies minimal, audited, license-compatible, and recorded in
-  `Cargo.lock` and this repository's dependency review.
+  dependencies minimal, audited, license-compatible, recorded in `Cargo.lock`,
+  and admitted by `deny.toml` and `THIRD_PARTY_NOTICES.md`.
 - Prefer deterministic reducer/model tests, shared protocol fixtures, fake
   resources/time/audio, semantic render masks, and bounded failure cases. Keep
   tests network-free and independent of ambient user state or sibling source.
@@ -91,7 +91,8 @@
   and supported platform proofs.
 - Build and test this repository directly with Cargo and `tools/validate.sh`;
   the `atrinik/atrinik` workspace wrapper is retired. For coordinated work, use
-  an ordinary `git worktree` and pin released sibling packages explicitly. Do
+  an ordinary `git worktree` and pin released sibling packages through
+  `tools/released_dependencies.py` (README). Do
   not route this replacement client through classic code.
 - Dependency review is advisory, including operational errors. Before merge, the
   implementing Codex must inspect the latest run for the current PR head and
